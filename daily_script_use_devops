@@ -1,0 +1,274 @@
+In DevOps, Python is used for:
+- Linux server monitoring.
+- Disk, CPU and RAM monitoring.
+- Checking server health.
+- Automating file backups.
+- Monitoring application logs.
+- Checking website availability.
+- Docker and Kubernetes automation.
+- AWS cloud automation.
+- Jenkins and CI/CD pipeline automation.
+  
+>>Variables – Server information
+  *****************************************
+ server_name = "Ubuntu-server"
+server_ip = "192.168.36.128"
+status = "Running"
+
+print("Server:", server_name)
+print("IP:", server_ip)
+print("Status:", status)
+
+>>If/Else – Server status<<  
+**************************************
+server_status = "running"
+
+if server_status == "running":
+    print("Server is UP")
+else:
+    print("Server is DOWN")
+
+>>For loop – Multiple server names<<
+**********************************************
+servers = ["server1", "server2", "server3"]
+
+for server in servers:
+    print("Checking:", server)
+
+>>While loop – Retry operation<<
+********************************************
+count = 1
+
+while count <= 5:
+    print("Checking server:", count)
+    count += 1
+
+ >>Function – Reusable code<<
+ ****************************************
+ def server_check():
+    print("Checking Linux server")
+    print("Server monitoring started")
+
+server_check()
+
+>>Arguments – Pass server name<<
+******************************************8
+def check_server(server_name):
+    print("Checking server:", server_name)
+
+check_server("Ubuntu")
+check_server("Jenkins")
+check_server("Docker")
+
+
+
+
+      Part 2: Linux server monitoring scripts
+      *************************************************************
+>>Disk usage monitoring<<
+*****************************
+import shutil
+
+total, used, free = shutil.disk_usage("/")
+
+usage = (used / total) * 100
+
+print("Disk Usage:", round(usage, 2), "%")
+
+if usage >= 80:
+    print("WARNING: Disk usage is high")
+else:
+    print("Disk usage is normal")
+
+ >>RAM monitoring<<
+ *****************************
+  First install the required library:
+ sudo apt update
+sudo apt install python3-psutil -y
+
+ nano ram.py
+ import psutil
+
+memory = psutil.virtual_memory()
+
+print("Total RAM:", round(memory.total / (1024**3), 2), "GB")
+print("Used RAM:", round(memory.used / (1024**3), 2), "GB")
+print("RAM Usage:", memory.percent, "%")
+
+if memory.percent >= 80:
+    print("WARNING: RAM usage is high")
+else:
+    print("RAM usage is normal")
+
+>>CPU monitoring<<
+**************************
+import psutil
+import time
+
+print("Checking CPU usage...")
+
+cpu = psutil.cpu_percent(interval=2)
+
+print("CPU Usage:", cpu, "%")
+
+if cpu >= 80:
+    print("WARNING: CPU usage is high")
+else:
+    print("CPU usage is normal")  
+
+>>Check Linux services<<
+***************************************
+import subprocess
+
+service = "nginx"
+
+result = subprocess.run(
+    ["systemctl", "is-active", service],
+    capture_output=True,
+    text=True
+)
+
+if result.returncode == 0:
+    print(service, "is RUNNING")
+else:
+    print(service, "is NOT RUNNING")
+
+>>Check website availability<<
+******************************************************
+import urllib.request
+
+url = "https://www.google.com"
+
+try:
+    response = urllib.request.urlopen(url, timeout=5)
+
+    print("Website is UP")
+    print("HTTP Status:", response.status)
+
+except Exception as error:
+    print("Website is DOWN")
+    print("Error:", error)
+
+>>Check application log errors<<
+*******************************************
+log_file = "/var/log/syslog"
+
+with open(log_file, "r") as file:
+    for line in file:
+        if "error" in line.lower():
+            print(line.strip())
+
+>>Check server network connectivity<<
+***************************************************
+import subprocess
+
+server = "8.8.8.8"
+
+result = subprocess.run(
+    ["ping", "-c", "2", server],
+    capture_output=True
+)
+
+if result.returncode == 0:
+    print("Network is working")
+else:
+    print("Network connection failed")
+
+            Part 3: DevOps automation scripts
+      **************************************************
+>>Automatic file backup<<
+*********************************
+import shutil
+import os
+
+source = "/home/raham/project"
+destination = "/home/raham/backup"
+
+os.makedirs(destination, exist_ok=True)
+
+shutil.copytree(
+    source,
+    destination + "/project_backup",
+    dirs_exist_ok=True
+)
+
+print("Backup completed successfully")
+
+>>Check Docker status<<
+**********************************
+import subprocess
+
+result = subprocess.run(
+    ["systemctl", "is-active", "docker"],
+    capture_output=True,
+    text=True
+)
+
+if result.returncode == 0:
+    print("Docker service is running")
+else:
+    print("Docker service is stopped")
+
+>>Check whether a port is open<<
+*******************************************
+import socket
+
+server = "127.0.0.1"
+port = 8080
+
+s = socket.socket()
+s.settimeout(3)
+
+try:
+    s.connect((server, port))
+    print("Port", port, "is OPEN")
+except OSError:
+    print("Port", port, "is CLOSED")
+finally:
+    s.close()
+
+>>Check running processes<<
+******************************************
+import subprocess
+
+result = subprocess.run(
+    ["ps", "aux"],
+    capture_output=True,
+    text=True
+)
+
+print(result.stdout)
+
+>>Check Python script exit code<<
+*******************************************
+import sys
+
+disk_usage = 85
+
+if disk_usage >= 80:
+    print("ERROR: Disk space is high")
+    sys.exit(1)
+
+print("Disk usage is normal")
+sys.exit(0)
+
+>>Create a file automatically<<
+**********************************************
+filename = "devops_report.txt"
+
+with open(filename, "w") as file:
+    file.write("DevOps daily report\n")
+    file.write("Server status: UP\n")
+    file.write("Application status: RUNNING\n")
+
+print("Report created successfully")
+
+>>      
+      
+      
+   
+   
+   
+  
+        
+  
